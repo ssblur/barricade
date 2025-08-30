@@ -32,7 +32,7 @@ public class BarricadeDataGen implements DataGeneratorEntrypoint {
 
 		@Override
 		protected void addTags(HolderLookup.Provider lookup) {
-			getOrCreateTagBuilder(BarricadeTags.BlockTags.DIRECTIONAL_BARRIERS)
+			valueLookupBuilder(BarricadeTags.BlockTags.DIRECTIONAL_BARRIERS)
 					.add(
 							BarricadeBlocks.ADVANCED_BARRIER.get(),
 							BarricadeBlocks.DOWN_BARRIER.get(),
@@ -44,7 +44,7 @@ public class BarricadeDataGen implements DataGeneratorEntrypoint {
 							BarricadeBlocks.HORIZONTAL_BARRIER.get(),
 							BarricadeBlocks.VERTICAL_BARRIER.get()
 					);
-			getOrCreateTagBuilder(BarricadeTags.BlockTags.ENTITY_BARRIERS)
+			valueLookupBuilder(BarricadeTags.BlockTags.ENTITY_BARRIERS)
 					.add(
 							BarricadeBlocks.ADVANCED_BARRIER.get(),
 							BarricadeBlocks.PLAYER_BARRIER.get(),
@@ -52,23 +52,23 @@ public class BarricadeDataGen implements DataGeneratorEntrypoint {
 							BarricadeBlocks.PASSIVE_BARRIER.get(),
 							BarricadeBlocks.HOSTILE_BARRIER.get()
 					);
-			getOrCreateTagBuilder(BarricadeTags.BlockTags.PREDICATE_BARRIERS)
+			valueLookupBuilder(BarricadeTags.BlockTags.PREDICATE_BARRIERS)
 					.forceAddTag(BarricadeTags.BlockTags.ENTITY_BARRIERS)
 					.add(BarricadeBlocks.CREATIVE_ONLY_BARRIER.get());
-			getOrCreateTagBuilder(BarricadeTags.BlockTags.BARRIERS)
+			valueLookupBuilder(BarricadeTags.BlockTags.BARRIERS)
 					.add(Blocks.BARRIER)
 					.forceAddTag(BarricadeTags.BlockTags.DIRECTIONAL_BARRIERS)
 					.forceAddTag(BarricadeTags.BlockTags.PREDICATE_BARRIERS);
-			getOrCreateTagBuilder(BlockTags.BLOCKS_WIND_CHARGE_EXPLOSIONS)
+			valueLookupBuilder(BlockTags.BLOCKS_WIND_CHARGE_EXPLOSIONS)
 					.forceAddTag(BarricadeTags.BlockTags.DIRECTIONAL_BARRIERS)
 					.forceAddTag(BarricadeTags.BlockTags.PREDICATE_BARRIERS);
-			getOrCreateTagBuilder(BlockTags.SNOW_LAYER_CANNOT_SURVIVE_ON)
+			valueLookupBuilder(BlockTags.SNOW_LAYER_CANNOT_SURVIVE_ON)
 					.forceAddTag(BarricadeTags.BlockTags.DIRECTIONAL_BARRIERS)
 					.forceAddTag(BarricadeTags.BlockTags.PREDICATE_BARRIERS);
-			getOrCreateTagBuilder(BlockTags.DRAGON_IMMUNE)
+			valueLookupBuilder(BlockTags.DRAGON_IMMUNE)
 					.forceAddTag(BarricadeTags.BlockTags.DIRECTIONAL_BARRIERS)
 					.forceAddTag(BarricadeTags.BlockTags.PREDICATE_BARRIERS);
-			getOrCreateTagBuilder(BlockTags.WITHER_IMMUNE)
+			valueLookupBuilder(BlockTags.WITHER_IMMUNE)
 					.forceAddTag(BarricadeTags.BlockTags.DIRECTIONAL_BARRIERS)
 					.forceAddTag(BarricadeTags.BlockTags.PREDICATE_BARRIERS);
 		}
@@ -82,10 +82,10 @@ public class BarricadeDataGen implements DataGeneratorEntrypoint {
 
 		@Override
 		protected void addTags(HolderLookup.Provider wrapperLookup) {
-			getOrCreateTagBuilder(BarricadeTags.EntityTags.BLOCKED_BY_MOB_BARRIER)
+			valueLookupBuilder(BarricadeTags.EntityTags.BLOCKED_BY_MOB_BARRIER)
 					.forceAddTag(BarricadeTags.EntityTags.BLOCKED_BY_HOSTILE_BARRIER)
 					.forceAddTag(BarricadeTags.EntityTags.BLOCKED_BY_PASSIVE_BARRIER);
-			getOrCreateTagBuilder(BarricadeTags.EntityTags.BLOCKED_BY_PASSIVE_BARRIER)
+			valueLookupBuilder(BarricadeTags.EntityTags.BLOCKED_BY_PASSIVE_BARRIER)
 					.add(
 							EntityType.ALLAY,
 							EntityType.ARMADILLO,
@@ -131,7 +131,7 @@ public class BarricadeDataGen implements DataGeneratorEntrypoint {
 							EntityType.WOLF,
 							EntityType.ZOMBIE_HORSE
 					);
-			getOrCreateTagBuilder(BarricadeTags.EntityTags.BLOCKED_BY_HOSTILE_BARRIER)
+			valueLookupBuilder(BarricadeTags.EntityTags.BLOCKED_BY_HOSTILE_BARRIER)
 					.add(
 							EntityType.BLAZE,
 							EntityType.BOGGED,
@@ -176,7 +176,7 @@ public class BarricadeDataGen implements DataGeneratorEntrypoint {
 
 		@Override
 		protected void addTags(HolderLookup.Provider wrapperLookup) {
-			getOrCreateTagBuilder(BarricadeTags.ItemTags.BARRIERS)
+			valueLookupBuilder(BarricadeTags.ItemTags.BARRIERS)
 					.add(Items.BARRIER);
 			copy(BarricadeTags.BlockTags.DIRECTIONAL_BARRIERS, BarricadeTags.ItemTags.BARRIERS);
 			copy(BarricadeTags.BlockTags.ENTITY_BARRIERS, BarricadeTags.ItemTags.BARRIERS);

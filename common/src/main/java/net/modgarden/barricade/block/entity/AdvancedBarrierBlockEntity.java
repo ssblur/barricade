@@ -15,6 +15,8 @@ import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.Nameable;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.modgarden.barricade.Barricade;
 import net.modgarden.barricade.data.AdvancedBarrier;
 import net.modgarden.barricade.registry.BarricadeBlockEntityTypes;
@@ -55,23 +57,23 @@ public class AdvancedBarrierBlockEntity extends BlockEntity implements Nameable 
 	}
 
 	@Override
-	protected void loadAdditional(CompoundTag tag, HolderLookup.@NotNull Provider registries) {
-		if (tag.contains("data")) {
+	protected void loadAdditional(ValueInput input) {
+		if (input.child("data").isPresent()) {
 			// Gracefully handle invalid data
 			try {
-				data = AdvancedBarrier.CODEC.parse(registries.createSerializationContext(NbtOps.INSTANCE), tag.get("data")).getOrThrow();
+				data = input.read("data", AdvancedBarrier.CODEC).orElseThrow();
 			} catch (IllegalStateException e) {
 				Barricade.LOG.error("Failed to load advanced data", e);
 			}
 		}
 
-		if (tag.contains("a") && this.hasLevel()) {
+		if (input.child("a").isPresent() && this.hasLevel()) {
 			assert this.getLevel() != null;
 			// Gracefully handle invalid data
 			try {
-				data = this.getLevel().registryAccess().lookupOrThrow(BarricadeRegistries.ADVANCED_BARRIER).get(tag.getInt("a").orElseThrow()).orElseThrow();
+				data = this.getLevel().registryAccess().lookupOrThrow(BarricadeRegistries.ADVANCED_BARRIER).get(input.getInt("a").orElseThrow()).orElseThrow();
 			} catch (NoSuchElementException e) {
-				Barricade.LOG.error("Unknown Advanced Barrier of ID {}", tag.getInt("a"));
+				Barricade.LOG.error("Unknown Advanced Barrier of ID {}", input.getInt("a"));
 			} catch (IllegalStateException e) {
 				Barricade.LOG.error("Error occurred while fetching registry", e);
 			}
@@ -79,9 +81,9 @@ public class AdvancedBarrierBlockEntity extends BlockEntity implements Nameable 
 	}
 
 	@Override
-	protected void saveAdditional(@NotNull CompoundTag tag, HolderLookup.@NotNull Provider registries) {
+	protected void saveAdditional(@NotNull ValueOutput output) {
 		if (data != null && data.unwrapKey().isPresent()) {
-			tag.put("data", AdvancedBarrier.CODEC.encodeStart(registries.createSerializationContext(NbtOps.INSTANCE), data).getOrThrow());
+			output.store("data", AdvancedBarrier.CODEC, data);
 		}
 	}
 

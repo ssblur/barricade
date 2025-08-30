@@ -49,6 +49,10 @@ public class BakedRegion {
 	public static void buildDirty(UploadContext context) {
 		for (BakedRegionPos pos : DIRTY_REGIONS) {
 			BakedRegion region = REGIONS.get(pos);
+			if(region == null) {
+				putRegion(pos);
+				region = REGIONS.get(pos);
+			}
 			region.upload(context);
 		}
 	}
